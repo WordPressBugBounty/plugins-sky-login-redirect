@@ -30,11 +30,11 @@ trait RedirectHelpers {
 	/**
 	 * Validate URL.
 	 *
-	 * @param string|null $url URL to validate.
+	 * @param mixed $url Stored option value, which may be false when unset.
 	 * @return bool True if the URL is valid.
 	 */
-	private function isValidUrl( ?string $url ): bool {
-		return $url && filter_var( $url, FILTER_VALIDATE_URL ) !== false;
+	private function isValidUrl( mixed $url ): bool {
+		return is_string( $url ) && false !== filter_var( $url, FILTER_VALIDATE_URL );
 	}
 
 	/**

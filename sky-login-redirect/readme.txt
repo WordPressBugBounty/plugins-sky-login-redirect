@@ -1,11 +1,11 @@
 === Sky Login Redirect ===
-Contributors: skyminds
+Contributors: skyminds, freemius
 Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=DNSC3NVBWR66L
 Tags: login redirect, logout redirect, custom login, woocommerce login, login customizer, user redirect, role redirect, login page, redirect users, membership
 Requires at least: 5.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 4.2.10
+Stable tag: 4.2.11
 License: GPLv3 or later
 
 Control where users land after login/logout. Redirect by role, user, or previous page. Includes a powerful login customizer and WooCommerce support.
@@ -174,6 +174,11 @@ Free support is available through the [WordPress.org support forum](https://word
 
 == Changelog ==
 
+= 4.2.11 - 2026-12-20 =
+*   Security - Disabled unused Carbon Fields actions that could change custom sidebars. Existing sidebars and widget assignments are preserved.
+*   Fix - Preserved the default WooCommerce login link when a custom URL is missing or unapproved.
+*   Maintenance - Updated bundled dependencies and tightened release package checks.
+
 = 4.2.9 - 2026-08-29 =
 *   New - Replaced static Plugins-tab banners with a dynamic catalog of Utopique plugins bundled with the release.
 *   Compatibility - Updated Carbon Fields to 3.6.11 and refreshed development dependencies to their latest compatible patch releases.
@@ -183,6 +188,9 @@ Free support is available through the [WordPress.org support forum](https://word
 Older versions changes can be found in [the changelog](https://utopique.net/products/sky-login-redirect-premium/#changelog "Sky Login Redirect changelog")
 
 == Upgrade Notice ==
+
+= 4.2.11 =
+Security update. Upgrade promptly to prevent unauthorized changes to custom sidebars.
 
 = 4.2.9 =
 **Plugin discovery, compatibility, and maintenance update.** Adds the bundled Utopique plugin catalog, updates Carbon Fields, and strengthens release tooling.

@@ -4,7 +4,7 @@
  * Plugin Name: Sky Login Redirect
  * Plugin URI: https://utopique.net/products/sky-login-redirect-premium/
  * Description: Advanced login/logout redirects with user/role rules, content restriction, login customizer, and WooCommerce integration.
- * Version: 4.2.10
+ * Version: 4.2.11
  * Author: Utopique
  * Author URI: https://utopique.net/
  * Developer: Utopique
@@ -33,7 +33,7 @@ if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
 // Current version.
-define( 'SLR_VERSION', '4.2.10' );
+define( 'SLR_VERSION', '4.2.11' );
 // Plugin root path.
 define( 'SLR_ROOT', trailingslashit( plugin_dir_path( __FILE__ ) ) );
 // Composer autoloader — must be loaded unconditionally so that:
@@ -164,6 +164,10 @@ if ( function_exists( __NAMESPACE__ . '\\sky_login_redirect_fs' ) ) {
             // Remove CF's sidebar widget manager scripts — not needed for theme options.
             $sidebar_manager = \Carbon_Fields\Carbon_Fields::resolve( 'sidebar_manager' );
             remove_action( 'admin_enqueue_scripts', [$sidebar_manager, 'enqueue_scripts'] );
+            // We never edit sidebars. Detach only the manager's write callbacks,
+            // including when another plugin booted the shared Carbon Fields instance.
+            remove_action( 'wp_ajax_carbon_fields_add_sidebar', [$sidebar_manager, 'action_handler'] );
+            remove_action( 'wp_ajax_carbon_fields_remove_sidebar', [$sidebar_manager, 'action_handler'] );
         }
 
         add_action( 'after_setup_theme', __NAMESPACE__ . '\\load_carbon_fields' );

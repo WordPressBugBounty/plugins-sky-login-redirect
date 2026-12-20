@@ -372,7 +372,7 @@ final class AssociationFieldMigrator {
  */
 function run_perf005_migration(): void {
     // Only run in admin context when Carbon Fields is available
-    if ( ! is_admin() ) {
+    if ( ! is_admin() || wp_doing_ajax() || ! current_user_can( 'manage_options' ) ) {
         return;
     }
 

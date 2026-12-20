@@ -1,5 +1,10 @@
 == Changelog ==
 
+= 4.2.11 - 2026-12-20 =
+*   Security - Disabled unused Carbon Fields actions that could change custom sidebars. Existing sidebars and widget assignments are preserved.
+*   Fix - Preserved the default WooCommerce login link when a custom URL is missing or unapproved.
+*   Maintenance - Updated bundled dependencies and tightened release package checks.
+
 = 4.2.9 - 2026-08-29 =
 *   New - Replaced static Plugins-tab banners with a dynamic catalog of Utopique plugins bundled with the release.
 *   Compatibility - Updated Carbon Fields to 3.6.11 and refreshed development dependencies to their latest compatible patch releases.

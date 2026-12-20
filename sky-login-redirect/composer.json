@@ -2,7 +2,7 @@
     "name": "skyminds/sky-login-redirect",
     "type": "wordpress-plugin",
     "description": "WordPress and Woocommerce Login Redirects made easy",
-    "version": "4.2.9",
+    "version": "4.2.11",
     "license": "SaaS",
     "authors": [
         {
@@ -11,8 +11,8 @@
         }
     ],
     "require": {
-        "composer/installers": "^1.12",
-        "freemius/wordpress-sdk": "^2.13",
+        "composer/installers": "^2.4",
+        "freemius/wordpress-sdk": "^2.13.5",
         "htmlburger/carbon-fields": "^3.6"
     },
     "extra": {
